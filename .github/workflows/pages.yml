@@ -37,7 +37,7 @@ jobs:
           source: .
           destination: ./_site
       - name: Publish worker archive
-        run: cp /tmp/googlefindmytools.zip _site/googlefindmytools.zip
+        run: sudo cp /tmp/googlefindmytools.zip _site/googlefindmytools.zip && sudo chmod 644 _site/googlefindmytools.zip
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
       - name: Deploy to GitHub Pages
