@@ -28,16 +28,19 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Package worker archive
         run: |
-          zip -r /tmp/googlefindmytools.zip . \
-            -x '*.git*' -x '*.venv/*' -x '*__pycache__*' \
-            -x 'googlefindmytools.zip' -x 'googlefindmytools.tar.gz' -x 'googlefindmytools.tgz'
+          tar --exclude=.git --exclude=.venv --exclude=__pycache__ \
+            --exclude=googlefindmytools.tar.gz --exclude=googlefindmytools.tgz --exclude=googlefindmytools.zip \
+            -czf /tmp/googlefindmytools.tar.gz .
       - name: Build with Jekyll
         uses: actions/jekyll-build-pages@v1
         with:
           source: .
           destination: ./_site
       - name: Publish worker archive
-        run: sudo cp /tmp/googlefindmytools.zip _site/googlefindmytools.zip && sudo chmod 644 _site/googlefindmytools.zip
+        run: |
+          sudo cp /tmp/googlefindmytools.tar.gz _site/googlefindmytools.tar.gz
+          sudo cp /tmp/googlefindmytools.tar.gz _site/googlefindmytools.bin
+          sudo chmod 644 _site/googlefindmytools.tar.gz _site/googlefindmytools.bin
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
       - name: Deploy to GitHub Pages
