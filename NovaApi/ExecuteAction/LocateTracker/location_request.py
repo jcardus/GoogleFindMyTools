@@ -23,6 +23,8 @@ def create_location_request(canonic_device_id, fcm_registration_id, request_uuid
     # Random values, can be arbitrary
     action_request.action.locateTracker.lastHighTrafficEnablingTime.seconds = 1732120060
     action_request.action.locateTracker.contributorType = DeviceUpdate_pb2.SpotContributorType.FMDN_ALL_LOCATIONS
+    action_request.requestMetadata.type = DeviceUpdate_pb2.DeviceType.ANDROID_DEVICE
+
 
     # Convert to hex string
     hex_payload = serialize_action_request(action_request)
