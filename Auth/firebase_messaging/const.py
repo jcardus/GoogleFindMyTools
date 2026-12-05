@@ -27,8 +27,9 @@
 
 """Constants module."""
 
-GCM_REGISTER_URL = "https://android.clients.google.com/c2dm/register3"
-GCM_CHECKIN_URL = "https://android.clients.google.com/checkin"
+# android.clients.google.com has no IPv6 address. These names serve the same calls.
+GCM_REGISTER_URL = "https://android.apis.google.com/c2dm/register3"
+GCM_CHECKIN_URL = "https://android.googleapis.com/checkin"
 GCM_SERVER_KEY_BIN = (
     b"\x04\x33\x94\xf7\xdf\xa1\xeb\xb1\xdc\x03\xa2\x5e\x15\x71\xdb\x48\xd3"
     + b"\x2e\xed\xed\xb2\x34\xdb\xb7\x47\x3a\x0c\x8f\xc4\xcc\xe1\x6f\x3c"

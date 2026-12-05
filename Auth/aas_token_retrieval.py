@@ -5,6 +5,9 @@
 
 import gpsoauth
 
+# android.clients.google.com has no IPv6 address. This name serves the same /auth call.
+gpsoauth.AUTH_URL = "https://android.googleapis.com/auth"
+
 from Auth.auth_flow import request_oauth_account_token_flow
 from Auth.auth_response import require_response_field
 from Auth.fcm_receiver import FcmReceiver
