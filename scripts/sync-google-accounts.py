@@ -36,8 +36,8 @@ GENERATE_CHECK_INTERVAL_SECONDS = int(os.getenv("GOOGLE_GENERATE_CHECK_INTERVAL"
 # 100-tag accounts overlapped in the same ~150s as one of them, and the HTTP
 # 429 rate stayed at about 12 timeouts per 100 tags. Tag concurrency inside an
 # account stays at 1: those requests share one FCM connection and Google
-# answers the extras with 429. Cap at 4 for this host's memory.
-ACCOUNT_CONCURRENCY = min(4, max(1, int(os.getenv("GOOGLE_ACCOUNT_CONCURRENCY", "2"))))
+# answers the extras with 429. Cap at 8 for this host's memory.
+ACCOUNT_CONCURRENCY = min(8, max(1, int(os.getenv("GOOGLE_ACCOUNT_CONCURRENCY", "2"))))
 # A dead runner stops refreshing updated_at. After this lease another runner
 # may claim the row. The heartbeat is shorter than the lease so a live sync
 # that runs for many minutes keeps the claim.
