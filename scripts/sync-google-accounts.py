@@ -156,8 +156,28 @@ def _log_claim(row: dict, worker: str) -> None:
     log.info("Claimed %s (%s) for %s", row["google_account"], cold, worker)
 
 
+def _expire_stale_claims(conn) -> None:
+    now = datetime.datetime.now(datetime.timezone.utc)
+    cutoff = now - datetime.timedelta(seconds=CLAIM_LEASE_SECONDS)
+    with _conn_lock:
+        with conn.cursor() as cur:
+            cur.execute("""UPDATE google_accounts
+                           SET last_sync_status = 'error',
+                               last_sync_message = 'sync interrupted; claim expired',
+                               updated_at = %s
+                           WHERE status = 'ready'
+                             AND last_sync_status = 'running'
+                             AND updated_at < %s
+                           RETURNING google_account""", (now, cutoff))
+            expired = cur.fetchall()
+        conn.commit()
+    for row in expired:
+        log.warning("Expired stale claim for %s", row["google_account"])
+
+
 def _claim_coldest(conn, google_account: str | None = None) -> dict | None:
     """Mark the coldest ready account running. None if another runner won the race."""
+    _expire_stale_claims(conn)
     with _conn_lock:
         rows = _fetch_ready_accounts(conn)
         now = datetime.datetime.now(datetime.timezone.utc)
