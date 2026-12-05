@@ -1,17 +1,27 @@
 """Direct PostgreSQL access for the Google worker."""
 
 import os
+import re
 from contextlib import contextmanager
 
 import psycopg
 from psycopg.rows import dict_row
+
+_BARE_PERCENT = re.compile(r"%(?![0-9A-Fa-f]{2})")
 
 
 def database_url() -> str:
     value = os.getenv("SUPABASE_DB_URL")
     if not value:
         raise RuntimeError("SUPABASE_DB_URL is required")
-    return value
+    if "://" not in value or "@" not in value:
+        return value
+    scheme, rest = value.split("://", 1)
+    userinfo, hostpart = rest.rsplit("@", 1)
+    if ":" not in userinfo:
+        return value
+    user, password = userinfo.split(":", 1)
+    return f"{scheme}://{user}:{_BARE_PERCENT.sub('%25', password)}@{hostpart}"
 
 
 @contextmanager
